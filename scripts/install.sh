@@ -41,3 +41,4 @@ echo "  3. Try a prompt, e.g.:"
 echo '       "Standard audit: red team this agent configuration"'
 echo ""
 echo "Docs: README.md — Step-by-Step: Run Your First Analysis"
+echo "Remove: make uninstall  (or ./scripts/uninstall.sh)"

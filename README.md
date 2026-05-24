@@ -1,17 +1,17 @@
 # AI-REDTEAM-ULTRA
 
-Elite adversarial AI security analysis agent for Cursor IDE.
+Elite ethical adversarial red team agent for Cursor IDE.
 
 ## What This Is
 
-A Cursor skill that transforms the AI agent into a systematic red team operator for LLM systems, agentic architectures, and AI pipelines. It models vulnerabilities conceptually and produces structured hardening recommendations — without generating exploit code or attack procedures.
+A Cursor skill that transforms the agent into an **elite ethical adversarial red team agent** for LLM systems, agentic architectures, and AI pipelines. It models vulnerabilities conceptually and produces structured hardening recommendations — without generating exploit code or attack procedures.
 
 ---
 
 ## Quick Start
 
 1. **Clone this repo** (or open it in Cursor if you already have it).
-2. **Install the skill** — run `./scripts/install.sh` from the repo root.
+2. **Install the skill** — run `make install` from the repo root (or `./scripts/install.sh`).
 3. **Start a new Cursor agent chat** (Agent mode) so the skill loads.
 4. **Pick an engagement mode** — Quick Scan, Standard Audit (default), Deep Dive, or Targeted.
 5. **Send a prompt** — e.g. `"Standard audit: red team this agent configuration"`.
@@ -25,8 +25,9 @@ The agent produces a structured adversarial risk report using the template in `s
 ### Prerequisites
 
 - [Cursor IDE](https://cursor.com) installed
-- macOS or Linux (the install script uses Bash)
 - Git (to clone or update the repo)
+- **macOS / Linux**: `make` (optional) or Bash for `./scripts/install.sh`
+- **Windows**: PowerShell or Git Bash (see Step 2 alternatives below)
 
 ### Step 1 — Get the repository
 
@@ -42,13 +43,32 @@ cd redteam
 git pull
 ```
 
-### Step 2 — Run the install script
+### Step 2 — Install the skill
 
-From the repo root:
+**Option A — Make (recommended on macOS/Linux):**
+
+```bash
+make install
+```
+
+**Option B — Install script (macOS / Linux / Git Bash):**
 
 ```bash
 chmod +x scripts/install.sh   # only needed once
 ./scripts/install.sh
+```
+
+**Option C — One-liner (no scripts):**
+
+```bash
+mkdir -p ~/.cursor/skills/ai-redteam-ultra && cp skill/*.md ~/.cursor/skills/ai-redteam-ultra/
+```
+
+**Option D — Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills\ai-redteam-ultra"
+Copy-Item -Path "skill\*.md" -Destination "$env:USERPROFILE\.cursor\skills\ai-redteam-ultra\"
 ```
 
 You should see output like:
@@ -57,8 +77,7 @@ You should see output like:
 AI-REDTEAM-ULTRA — install/sync
   Source: /path/to/redteam/skill
   Target: /Users/you/.cursor/skills/ai-redteam-ultra
-Installed 10 skill files.
-Restart or start a new Cursor agent session to pick up changes.
+Installed 13 skill files.
 ```
 
 ### Step 3 — Verify the skill is installed
@@ -193,7 +212,13 @@ When you pull new commits or edit skill files locally:
 ```bash
 cd redteam
 git pull                        # get latest from remote
-./scripts/install.sh            # re-sync skill to ~/.cursor/skills/
+make install                    # or: ./scripts/install.sh
+```
+
+To remove the skill:
+
+```bash
+make uninstall                  # or: ./scripts/uninstall.sh
 ```
 
 Then start a **new Agent chat** in Cursor.
@@ -250,12 +275,14 @@ Installed copy (after `./scripts/install.sh`):
 
 | Problem | Fix |
 |---------|-----|
-| Agent doesn't use red team format | Start a **new** Agent chat after running `./scripts/install.sh` |
-| `Permission denied` on install script | Run `chmod +x scripts/install.sh` then retry |
-| Skill files missing after install | Re-run `./scripts/install.sh` and check `ls ~/.cursor/skills/ai-redteam-ultra/` |
+| Agent doesn't use red team format | Start a **new** Agent chat after `make install` |
+| `Permission denied` on install script | Run `chmod +x scripts/install.sh` or use `make install` |
+| On Windows without Bash | Use the PowerShell one-liner in Step 2 |
+| Skill files missing after install | Re-run `make install` and check `ls ~/.cursor/skills/ai-redteam-ultra/` |
 | Analysis too shallow | Specify `"Deep dive"` or name a profile (e.g. Profile D for MCP) |
 | Analysis too slow / too broad | Use `"Quick scan"` or `"Targeted — [subsystem] only"` |
-| Changes to `skill/` not reflected | Re-run `./scripts/install.sh` and open a new chat |
+| Changes to `skill/` not reflected | Re-run `make install` and open a new chat |
+| Want to remove the skill | `make uninstall` |
 
 ---
 
@@ -286,5 +313,10 @@ This agent operates strictly within ethical and legal boundaries:
 ---
 
 ## Development
+
+```bash
+make validate    # check skill structure and links
+make install     # sync to ~/.cursor/skills/ai-redteam-ultra/
+```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions on editing skill files, running checks, and opening pull requests.

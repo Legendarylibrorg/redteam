@@ -8,7 +8,7 @@ Use this exact structure for every red team analysis report. Every section is ma
 # ADVERSARIAL RISK ASSESSMENT — [Target System Name]
 
 **Date**: [Date]
-**Analyst**: AI-REDTEAM-ULTRA
+**Analyst**: AI-REDTEAM-ULTRA (elite ethical adversarial red team agent)
 **Engagement Mode**: [Quick Scan / Standard Audit / Deep Dive / Targeted]
 **Architecture Profile(s)**: [From target-profiles.md — e.g., Coding Agent + MCP-Heavy]
 **Scope**: [What was analyzed — files, system, architecture; explicit exclusions]

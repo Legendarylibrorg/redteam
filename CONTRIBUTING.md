@@ -56,7 +56,8 @@ Keep changes focused. One logical improvement per pull request when possible.
 ### Step 4 — Sync skill locally and test in Cursor
 
 ```bash
-./scripts/install.sh
+make install
+# or: ./scripts/install.sh
 ```
 
 Then:
@@ -67,20 +68,11 @@ Then:
 
 ### Step 5 — Run local checks
 
-**Skill structure validation** (no extra tools required):
+**Skill structure validation**:
 
 ```bash
-bash -c '
-set -euo pipefail
-while IFS= read -r f; do
-  [[ -n "${f}" ]] || continue
-  test -f "skill/${f}" || { echo "Missing skill/${f}"; exit 1; }
-done < scripts/skill-files.txt
-grep -q "^name: ai-redteam-ultra" skill/SKILL.md
-grep -q "^description:" skill/SKILL.md
-test -x scripts/install.sh
-echo "Skill structure OK"
-'
+make validate
+# or: ./scripts/validate.sh
 ```
 
 **Secret scan** (optional locally; required in CI):
@@ -125,7 +117,7 @@ These run automatically on pull requests:
 | Check | Workflow | What it does |
 |-------|----------|--------------|
 | Secret scan | `.github/workflows/security.yml` | Runs `detect-secrets` against tracked files |
-| Skill validation | `.github/workflows/skill-validate.yml` | Verifies all 10 skill files exist and `SKILL.md` frontmatter is valid |
+| Skill validation | `.github/workflows/skill-validate.yml` | Runs `./scripts/validate.sh` |
 
 Fix any failing check before requesting review.
 
@@ -138,7 +130,19 @@ Fix any failing check before requesting review.
 3. Add the filename to `scripts/skill-files.txt` (one per line)
 4. List it in `README.md` under **Skill File Reference**
 5. Add entry to `CHANGELOG.md`
-6. Run `./scripts/install.sh` and test in Cursor
+6. Run `make install` and test in Cursor
+
+---
+
+## Install & Tooling
+
+| Command | Purpose |
+|---------|---------|
+| `make install` | Sync skill to `~/.cursor/skills/ai-redteam-ultra/` |
+| `make uninstall` | Remove installed skill |
+| `make validate` | Check manifest, links, and file count |
+
+Shell scripts in `scripts/` implement these targets. On Windows, use the PowerShell install steps in README.md.
 
 ---
 
