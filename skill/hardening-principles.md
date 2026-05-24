@@ -154,3 +154,12 @@ See [mcp-and-integrations.md](mcp-and-integrations.md) for full checklist. Key p
 - Storage isolation between tenants
 - Network isolation between tenants
 - Verified at infrastructure level, not application level
+
+## Workspace Config Hardening (Coding Agents)
+
+### Rules, Skills, and Hooks Integrity
+- Treat `.cursor/rules`, skills, hooks, and `AGENTS.md` as **trusted config** — review before opening untrusted repos
+- Pin skill versions; avoid auto-sync from unverified sources in production workflows
+- Separate user-editable rules from immutable security policy rules
+- Alert when workspace config files change mid-session
+- Never store secrets in rules, skills, or hook scripts

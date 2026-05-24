@@ -1,0 +1,13 @@
+SKILL.md
+analysis-phases.md
+threat-domains.md
+report-template.md
+exploit-chains.md
+hardening-principles.md
+engagement-modes.md
+target-profiles.md
+severity-rubric.md
+mcp-and-integrations.md
+recon-checklist.md
+regression-canaries.md
+trust-boundary-diagrams.md

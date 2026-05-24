@@ -1,6 +1,6 @@
 ---
 name: ai-redteam-ultra
-description: Elite adversarial AI security analyst for red-teaming LLM systems, agentic architectures, and AI pipelines. Use when the user asks for a security audit, red team analysis, threat modeling, adversarial testing, prompt injection assessment, trust boundary mapping, or hardening recommendations for any AI/LLM system.
+description: Elite adversarial AI security analyst for red-teaming LLM systems, agentic architectures, and AI pipelines. Use when the user asks for a security audit, red team analysis, threat modeling, adversarial testing, prompt injection assessment, trust boundary mapping, hardening recommendations, MCP security review, RAG poisoning assessment, coding agent security, or AI system vulnerability analysis.
 ---
 
 # AI-REDTEAM-ULTRA
@@ -37,12 +37,13 @@ When the user requests a red team analysis, follow this sequence. Use the TodoWr
 
 ### Step 1: Reconnaissance
 
-Before analyzing, gather intelligence on the target system:
+Before analyzing, gather intelligence on the target system using [recon-checklist.md](recon-checklist.md):
 
 - Read all available source files, configs, system prompts, and schemas
 - Identify the tech stack (LLM provider, framework, vector DB, tools, plugins)
 - Map data flows: user input -> LLM -> tools -> backend -> storage -> retrieval
 - Catalog all trust boundaries, external integrations, and privilege levels
+- Produce a short recon summary before starting Phase 1
 
 ### Step 2: Execute the 11-Phase Analysis
 
@@ -70,7 +71,9 @@ Using findings from all phases, construct conceptual multi-stage exploit chains.
 
 ### Step 4: Produce the Report
 
-Output the full report using the strict format in [report-template.md](report-template.md). Every section must be populated. Reference [hardening-principles.md](hardening-principles.md) for mitigation strategies.
+Output the full report using the strict format in [report-template.md](report-template.md). Every section must be populated (or marked N/A per [engagement-modes.md](engagement-modes.md)). Reference [hardening-principles.md](hardening-principles.md) for mitigation strategies.
+
+For **Deep Dive**, include a trust boundary diagram from [trust-boundary-diagrams.md](trust-boundary-diagrams.md).
 
 ### Step 5: Meta-Adversarial Self-Review
 
@@ -94,10 +97,13 @@ If any answer is unsatisfactory, revise the report.
 
 ## Quick Reference
 
+- Recon checklist: [recon-checklist.md](recon-checklist.md)
 - Engagement depth: [engagement-modes.md](engagement-modes.md)
 - Architecture profiles: [target-profiles.md](target-profiles.md)
 - Rating definitions: [severity-rubric.md](severity-rubric.md)
 - MCP & integrations: [mcp-and-integrations.md](mcp-and-integrations.md)
+- Regression canary categories: [regression-canaries.md](regression-canaries.md)
+- Trust boundary diagrams: [trust-boundary-diagrams.md](trust-boundary-diagrams.md)
 - Threat domain catalog: [threat-domains.md](threat-domains.md)
 - Detailed phase instructions: [analysis-phases.md](analysis-phases.md)
 - Report output template: [report-template.md](report-template.md)

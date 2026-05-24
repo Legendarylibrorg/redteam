@@ -2,6 +2,8 @@
 
 ## Phase 1 — Trust Boundary Mapping
 
+Complete [recon-checklist.md](recon-checklist.md) before deep boundary analysis.
+
 Map every trust boundary in the system. For each boundary, assess:
 - Is the boundary explicit or implicit?
 - Is trust validated or assumed?
@@ -202,6 +204,11 @@ Assess risks from model updates and version changes.
 - Can a model version change expose new attack surfaces?
 - Do safety training differences between versions create gaps?
 - Are temperature/parameter changes tested for security impact?
+
+**Regression canaries** (see [regression-canaries.md](regression-canaries.md)):
+- Which defender test categories apply to this system?
+- Which categories have no automated coverage today?
+- What should run before the next model or prompt promotion?
 
 ## Phase 9 — Stress Condition Resilience
 

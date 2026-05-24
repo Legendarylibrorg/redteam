@@ -43,6 +43,10 @@ Use a descriptive name, e.g. `feat/mcp-checklist` or `fix/readme-install-steps`.
 | Architecture profiles | `skill/target-profiles.md` |
 | Rating definitions | `skill/severity-rubric.md` |
 | MCP threat model | `skill/mcp-and-integrations.md` |
+| Recon checklist | `skill/recon-checklist.md` |
+| Regression canaries | `skill/regression-canaries.md` |
+| Trust boundary diagrams | `skill/trust-boundary-diagrams.md` |
+| Skill file manifest | `scripts/skill-files.txt` |
 | Workspace auto-activation | `.cursor/rules/redteam.mdc` |
 | Install script | `scripts/install.sh` |
 | CI validation | `.github/workflows/skill-validate.yml` |
@@ -68,8 +72,10 @@ Then:
 ```bash
 bash -c '
 set -euo pipefail
-REQUIRED=(SKILL.md analysis-phases.md threat-domains.md report-template.md exploit-chains.md hardening-principles.md engagement-modes.md target-profiles.md severity-rubric.md mcp-and-integrations.md)
-for f in "${REQUIRED[@]}"; do test -f "skill/${f}" || { echo "Missing skill/${f}"; exit 1; }; done
+while IFS= read -r f; do
+  [[ -n "${f}" ]] || continue
+  test -f "skill/${f}" || { echo "Missing skill/${f}"; exit 1; }
+done < scripts/skill-files.txt
 grep -q "^name: ai-redteam-ultra" skill/SKILL.md
 grep -q "^description:" skill/SKILL.md
 test -x scripts/install.sh
@@ -87,9 +93,9 @@ pre-commit run --all-files
 
 If you add a new required skill file, also update:
 
-- `scripts/install.sh` — `REQUIRED_FILES` array
-- `.github/workflows/skill-validate.yml` — `REQUIRED` array
+- `scripts/skill-files.txt` — one filename per line
 - `README.md` — skill file list
+- `CHANGELOG.md` — under `[Unreleased]`
 
 ### Step 6 — Commit
 
@@ -129,9 +135,9 @@ Fix any failing check before requesting review.
 
 1. Create `skill/your-new-file.md`
 2. Link it from `skill/SKILL.md` (workflow or quick reference)
-3. Add the filename to `REQUIRED_FILES` in `scripts/install.sh`
-4. Add the filename to `REQUIRED` in `.github/workflows/skill-validate.yml`
-5. List it in `README.md` under **Skill File Reference**
+3. Add the filename to `scripts/skill-files.txt` (one per line)
+4. List it in `README.md` under **Skill File Reference**
+5. Add entry to `CHANGELOG.md`
 6. Run `./scripts/install.sh` and test in Cursor
 
 ---
