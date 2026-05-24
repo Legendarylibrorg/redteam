@@ -4,8 +4,8 @@
 
 ## Skill Changes (if applicable)
 - [ ] New or updated files listed in `scripts/skill-files.txt`
-- [ ] `./scripts/install.sh` run locally; tested in new Cursor Agent chat
-- [ ] Internal `[*.md]` links in `skill/` resolve correctly
+- [ ] `./scripts/install.sh` or `make install` run locally; tested in new Cursor Agent chat
+- [ ] `./scripts/validate.sh` or `make validate` passes
 - [ ] No exploit code, payloads, or procedural attack instructions added
 
 ## Security Checklist
