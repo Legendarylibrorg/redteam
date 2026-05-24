@@ -1,0 +1,45 @@
+name: Skill Validation
+
+on:
+  pull_request:
+    paths:
+      - "skill/**"
+      - "scripts/**"
+  push:
+    branches: ["main"]
+    paths:
+      - "skill/**"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate skill structure
+        run: |
+          set -euo pipefail
+          REQUIRED=(
+            SKILL.md
+            analysis-phases.md
+            threat-domains.md
+            report-template.md
+            exploit-chains.md
+            hardening-principles.md
+            engagement-modes.md
+            target-profiles.md
+            severity-rubric.md
+            mcp-and-integrations.md
+          )
+          for f in "${REQUIRED[@]}"; do
+            test -f "skill/${f}" || { echo "Missing skill/${f}"; exit 1; }
+          done
+          grep -q '^name: ai-redteam-ultra' skill/SKILL.md
+          grep -q '^description:' skill/SKILL.md
+          test -x scripts/install.sh || { echo "scripts/install.sh must be executable"; exit 1; }
+          echo "Skill structure OK (${#REQUIRED[@]} files)"

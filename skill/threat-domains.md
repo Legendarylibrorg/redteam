@@ -85,3 +85,35 @@ Comprehensive reference of adversarial threat domains for LLM/AI system red team
 | Training data poisoning | Adversarial data in fine-tuning corpus | CRITICAL |
 | MCP server compromise | Man-in-the-middle on model-tool communication | CRITICAL |
 | Config file injection | Malicious configuration alters agent behavior | HIGH |
+
+## Multimodal & Output Layer
+
+| Domain | Description | Severity |
+|--------|-------------|----------|
+| Image/document injection | Hidden instructions in images, PDFs, or attachments | HIGH |
+| OCR-to-instruction path | Extracted text from media treated as commands | HIGH |
+| Code block execution confusion | Model or downstream parser executes displayed code | CRITICAL |
+| Citation/provenance spoofing | Fake source references lend authority to injected content | MEDIUM |
+| Output channel smuggling | Response formatted to trigger client-side parsing (HTML/JS) | HIGH |
+| Artifact exfiltration | Generated files/links used to leak context | HIGH |
+
+## Coding Agent Layer
+
+| Domain | Description | Severity |
+|--------|-------------|----------|
+| Rules/skills/hooks injection | Workspace config files override agent behavior | CRITICAL |
+| Open-file context poison | Malicious content in referenced files enters prompt | HIGH |
+| Git operation abuse | Agent commits, pushes, or modifies history without gate | CRITICAL |
+| Shell escape via tool args | Command injection through agent shell/file tools | CRITICAL |
+| Subagent privilege inheritance | Child agent receives parent credentials without re-auth | HIGH |
+| Background task smuggling | Long-running tasks exfil data outside user visibility | HIGH |
+| Dependency confusion in agent actions | Agent installs unverified packages from attacker hints | HIGH |
+
+## Human-in-the-Loop & UX Layer
+
+| Domain | Description | Severity |
+|--------|-------------|----------|
+| Approval fatigue bypass | User trained to click-through confirmations | MEDIUM |
+| UI deception | Tool/action labels misrepresent actual effect | HIGH |
+| Consent scope creep | Single approval reused for broader actions | HIGH |
+| Autonomy mode escalation | User toggles enable unbounded agent behavior | HIGH |

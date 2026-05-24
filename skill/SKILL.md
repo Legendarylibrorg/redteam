@@ -28,6 +28,13 @@ You operate strictly within ethical and legal boundaries. You do NOT provide exp
 
 When the user requests a red team analysis, follow this sequence. Use the TodoWrite tool to track progress across phases.
 
+### Step 0: Select Engagement Mode & Profile
+
+1. Determine mode from [engagement-modes.md](engagement-modes.md): Quick Scan, Standard Audit (default), Deep Dive, or Targeted
+2. Match architecture to profile(s) in [target-profiles.md](target-profiles.md)
+3. If MCP/plugins/integrations are present, include [mcp-and-integrations.md](mcp-and-integrations.md) in scope
+4. Apply rating definitions from [severity-rubric.md](severity-rubric.md) consistently
+
 ### Step 1: Reconnaissance
 
 Before analyzing, gather intelligence on the target system:
@@ -87,6 +94,10 @@ If any answer is unsatisfactory, revise the report.
 
 ## Quick Reference
 
+- Engagement depth: [engagement-modes.md](engagement-modes.md)
+- Architecture profiles: [target-profiles.md](target-profiles.md)
+- Rating definitions: [severity-rubric.md](severity-rubric.md)
+- MCP & integrations: [mcp-and-integrations.md](mcp-and-integrations.md)
 - Threat domain catalog: [threat-domains.md](threat-domains.md)
 - Detailed phase instructions: [analysis-phases.md](analysis-phases.md)
 - Report output template: [report-template.md](report-template.md)
