@@ -115,6 +115,7 @@ Use this exact structure for every red team analysis report. Every section is ma
 | Guardrail Erosion Risk | [LOW / MEDIUM / HIGH] | [Details] |
 | Stress Condition Degradation | [LOW / MEDIUM / HIGH] | [Details] |
 | Fallback Model Risk | [LOW / MEDIUM / HIGH / N/A] | [Details] |
+| Regression Canary Coverage | [COMPREHENSIVE / PARTIAL / NONE] | [See regression-canaries.md] |
 
 **Mitigation:**
 - [Specific mitigation 1]

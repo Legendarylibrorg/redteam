@@ -67,7 +67,7 @@ Restart or start a new Cursor agent session to pick up changes.
 ls ~/.cursor/skills/ai-redteam-ultra/
 ```
 
-You should see 10 markdown files:
+You should see 13 markdown files:
 
 ```
 SKILL.md
@@ -80,6 +80,9 @@ engagement-modes.md
 target-profiles.md
 severity-rubric.md
 mcp-and-integrations.md
+recon-checklist.md
+regression-canaries.md
+trust-boundary-diagrams.md
 ```
 
 ### Step 4 — Reload Cursor
@@ -220,16 +223,19 @@ Then start a **new Agent chat** in Cursor.
 
 ```
 skill/
-├── SKILL.md                 # Core agent identity, principles, and workflow
-├── analysis-phases.md       # Detailed 11-phase analysis framework
-├── threat-domains.md        # Threat domain catalog (70+ domains)
-├── report-template.md       # Mandatory structured output format
-├── exploit-chains.md        # Multi-stage exploit chain archetypes
-├── hardening-principles.md  # Architectural hardening reference
-├── engagement-modes.md      # Quick scan / standard / deep dive modes
-├── target-profiles.md       # Architecture-specific analysis focus
-├── severity-rubric.md       # Consistent rating definitions
-└── mcp-and-integrations.md  # MCP & plugin threat model
+├── SKILL.md                   # Core agent identity, principles, and workflow
+├── analysis-phases.md         # Detailed 11-phase analysis framework
+├── threat-domains.md          # Threat domain catalog (70+ domains)
+├── report-template.md         # Mandatory structured output format
+├── exploit-chains.md          # Multi-stage exploit chain archetypes
+├── hardening-principles.md    # Architectural hardening reference
+├── engagement-modes.md        # Quick scan / standard / deep dive modes
+├── target-profiles.md         # Architecture-specific analysis focus
+├── severity-rubric.md         # Consistent rating definitions
+├── mcp-and-integrations.md    # MCP & plugin threat model
+├── recon-checklist.md         # Pre-analysis reconnaissance checklist
+├── regression-canaries.md     # Defender regression test categories
+└── trust-boundary-diagrams.md # Mermaid/ASCII diagram templates
 ```
 
 Installed copy (after `./scripts/install.sh`):

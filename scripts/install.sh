@@ -5,19 +5,18 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILL_SRC="${REPO_ROOT}/skill"
 SKILL_DEST="${HOME}/.cursor/skills/ai-redteam-ultra"
+MANIFEST="${REPO_ROOT}/scripts/skill-files.txt"
 
-REQUIRED_FILES=(
-  SKILL.md
-  analysis-phases.md
-  threat-domains.md
-  report-template.md
-  exploit-chains.md
-  hardening-principles.md
-  engagement-modes.md
-  target-profiles.md
-  severity-rubric.md
-  mcp-and-integrations.md
-)
+if [[ ! -f "${MANIFEST}" ]]; then
+  echo "ERROR: missing manifest: ${MANIFEST}" >&2
+  exit 1
+fi
+
+REQUIRED_FILES=()
+while IFS= read -r line || [[ -n "${line}" ]]; do
+  [[ -n "${line}" ]] || continue
+  REQUIRED_FILES+=("${line}")
+done < "${MANIFEST}"
 
 echo "AI-REDTEAM-ULTRA — install/sync"
 echo "  Source: ${SKILL_SRC}"

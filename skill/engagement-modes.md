@@ -54,9 +54,9 @@ Always confirm scope in the report header: mode, time budget, files analyzed, an
 - Per-boundary evidence citations (file paths, config keys, code references)
 
 **Output**: Complete report plus:
-- Trust boundary diagram (ASCII or mermaid)
+- Trust boundary diagram from [trust-boundary-diagrams.md](trust-boundary-diagrams.md) (mermaid or ASCII)
 - Findings traceability table (finding → evidence → phase → chain)
-- Regression test recommendations with canary prompt categories
+- Regression canary recommendations from [regression-canaries.md](regression-canaries.md)
 
 **Quality bar**: Every CRITICAL/HIGH finding must cite specific evidence. No rating without justification.
 
