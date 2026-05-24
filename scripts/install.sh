@@ -34,4 +34,11 @@ mkdir -p "${SKILL_DEST}"
 cp "${SKILL_SRC}/"*.md "${SKILL_DEST}/"
 
 echo "Installed ${#REQUIRED_FILES[@]} skill files."
-echo "Restart or start a new Cursor agent session to pick up changes."
+echo ""
+echo "Next steps:"
+echo "  1. Start a NEW Cursor Agent chat (skills load at session start)"
+echo "  2. Open the codebase or config you want to assess"
+echo "  3. Try a prompt, e.g.:"
+echo '       "Standard audit: red team this agent configuration"'
+echo ""
+echo "Docs: README.md — Step-by-Step: Run Your First Analysis"
