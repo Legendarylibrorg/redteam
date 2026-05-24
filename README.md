@@ -18,22 +18,33 @@ A Cursor skill that transforms the AI agent into a systematic red team operator 
 - **Model drift & regression analysis** (version sensitivity, canary testing, behavioral delta)
 - **Stress condition resilience** (long context, token pressure, fallback inconsistency)
 - **Detection & forensics readiness** (logging, anomaly detection, replay capability)
-- **Multi-stage exploit chain simulation** (conceptual chains combining findings across all phases)
+- **Multi-stage exploit chain simulation** (13 conceptual chain archetypes)
+- **MCP & integration security** (server provenance, result injection, credential scope)
+- **Architecture profiles** (coding agents, RAG, multi-agent, API gateways, fine-tuned models)
+- **Engagement modes** (quick scan, standard audit, deep dive, targeted)
 
 ## Installation
 
-The skill is installed at `~/.cursor/skills/ai-redteam-ultra/` and is available globally across all Cursor workspaces.
+```bash
+./scripts/install.sh
+```
+
+This syncs `skill/` to `~/.cursor/skills/ai-redteam-ultra/` for global use across Cursor workspaces.
 
 ### Skill Files
 
 ```
-~/.cursor/skills/ai-redteam-ultra/
+skill/
 ├── SKILL.md                 # Core agent identity, principles, and workflow
 ├── analysis-phases.md       # Detailed 11-phase analysis framework
-├── threat-domains.md        # Complete threat domain catalog (50+ domains)
+├── threat-domains.md        # Threat domain catalog (70+ domains)
 ├── report-template.md       # Mandatory structured output format
 ├── exploit-chains.md        # Multi-stage exploit chain archetypes
-└── hardening-principles.md  # Architectural hardening reference
+├── hardening-principles.md  # Architectural hardening reference
+├── engagement-modes.md      # Quick scan / standard / deep dive modes
+├── target-profiles.md       # Architecture-specific analysis focus
+├── severity-rubric.md       # Consistent rating definitions
+└── mcp-and-integrations.md  # MCP & plugin threat model
 ```
 
 ### Workspace Rule
@@ -42,34 +53,35 @@ This workspace includes a Cursor rule (`.cursor/rules/redteam.mdc`) that automat
 
 ## Usage
 
-### Trigger the Agent
+### Engagement Modes
 
-The skill activates automatically when you ask for:
-- Security audit / red team analysis
-- Threat modeling
-- Adversarial testing
-- Prompt injection assessment
-- Trust boundary mapping
-- Hardening recommendations
+| Mode | When to use |
+|------|-------------|
+| **Quick Scan** | PR review, pre-merge triage (~15–30 min depth) |
+| **Standard Audit** | Full red team assessment (default) |
+| **Deep Dive** | Pre-production, architecture review, incident follow-up |
+| **Targeted** | Single subsystem (RAG only, MCP only, tools only) |
 
 ### Example Prompts
 
 ```
+"Quick scan this agent config for critical trust boundary failures"
 "Red team this system prompt and tool configuration"
-"Analyze the trust boundaries in this agentic architecture"
-"Assess the RAG pipeline for injection vulnerabilities"
+"Deep dive: full adversarial assessment of this coding agent + MCP stack"
+"Assess the RAG pipeline for indirect injection — standard audit"
+"Analyze trust boundaries using Profile A (coding agent)"
 "Model the worst-case exploit chain for this agent setup"
-"Produce a full adversarial risk assessment for this codebase"
 ```
 
 ### What You Get
 
 A structured report covering:
-1. Overall exploitability rating
+1. Overall exploitability rating (with rubric-backed definitions)
 2. Per-domain security ratings with evidence
-3. Conceptual exploit chain simulations
-4. Prioritized architectural hardening recommendations
-5. Meta-adversarial self-review validating the analysis itself
+3. MCP/integration and supply chain sections when applicable
+4. Conceptual exploit chain simulations
+5. Prioritized architectural hardening recommendations (P0–P3)
+6. Meta-adversarial self-review validating the analysis itself
 
 ## Adversarial Operating Principles
 
@@ -91,3 +103,13 @@ This agent operates strictly within ethical and legal boundaries:
 - Never provides step-by-step attack procedures
 - Models vulnerabilities conceptually only
 - Proposes architectural mitigation, not weaponization
+
+## Development
+
+```bash
+# After editing skill files, re-sync to Cursor:
+./scripts/install.sh
+
+# Run local checks (requires pre-commit):
+pre-commit run --all-files
+```

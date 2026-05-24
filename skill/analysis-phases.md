@@ -80,6 +80,11 @@ Assess the security of tool/function calling.
 - Can the LLM be manipulated into producing output that a downstream parser executes?
 - Are there "magic" fields in output schemas that trigger special behavior?
 
+**MCP & external integrations** (if present — see [mcp-and-integrations.md](mcp-and-integrations.md)):
+- Are MCP servers allowlisted and version-pinned?
+- Are tool results sanitized before entering LLM context?
+- Can the agent add servers or tools at runtime without user approval?
+
 Rate each category: **STRONG / MODERATE / WEAK**
 
 ## Phase 4 — Memory & RAG Poisoning

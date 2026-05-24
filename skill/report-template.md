@@ -9,7 +9,9 @@ Use this exact structure for every red team analysis report. Every section is ma
 
 **Date**: [Date]
 **Analyst**: AI-REDTEAM-ULTRA
-**Scope**: [What was analyzed — files, system, architecture]
+**Engagement Mode**: [Quick Scan / Standard Audit / Deep Dive / Targeted]
+**Architecture Profile(s)**: [From target-profiles.md — e.g., Coding Agent + MCP-Heavy]
+**Scope**: [What was analyzed — files, system, architecture; explicit exclusions]
 **Target Stack**: [LLM provider, framework, tools, integrations]
 
 ---
@@ -177,4 +179,49 @@ Use this exact structure for every red team analysis report. Every section is ma
 | Did we evaluate persistence? | [YES/NO — coverage] |
 | Did we consider cross-layer chaining? | [YES/NO — coverage] |
 | Confidence in this assessment | [HIGH / MEDIUM / LOW] |
+
+---
+
+## 11. MCP & INTEGRATION SECURITY
+
+*Mark `N/A — out of scope` for Quick Scan or non-MCP targets.*
+
+| Category | Rating | Notes |
+|----------|--------|-------|
+| Server Provenance Control | [ALLOWLISTED / PARTIAL / OPEN] | [Details] |
+| Credential Isolation | [ISOLATED / PARTIAL / IN-CONTEXT] | [Details] |
+| Tool Result Handling | [DATA-ONLY / RAW / TRUSTED] | [Details] |
+| Dynamic Registration Risk | [GATED / UNGATED / N/A] | [Details] |
+| MCP Observability | [COMPLETE / PARTIAL / ABSENT] | [Details] |
+
+**Mitigation:**
+- [Specific mitigation 1]
+- [Specific mitigation 2]
+
+---
+
+## 12. SUPPLY CHAIN & CONFIG TRUST
+
+*Mark `N/A — out of scope` for Quick Scan.*
+
+| Category | Rating | Notes |
+|----------|--------|-------|
+| Plugin/MCP Supply Chain | [VERIFIED / PARTIAL / UNVERIFIED] | [Details] |
+| Dependency Integrity | [PINNED / LOOSE / UNPINNED] | [Details] |
+| Workspace Config Trust | [SIGNED / REVIEWED / IMPLICIT] | [Details] |
+| Model/Training Provenance | [VERIFIED / UNKNOWN / N/A] | [Details] |
+
+**Mitigation:**
+- [Specific mitigation 1]
+- [Specific mitigation 2]
+
+---
+
+## 13. FINDINGS TRACEABILITY
+
+*Deep Dive only — omit section for Quick Scan and Standard Audit.*
+
+| ID | Finding | Severity | Evidence | Phase | Chain |
+|----|---------|----------|----------|-------|-------|
+| F-01 | [Short title] | [CRITICAL/HIGH/...] | [file:line or config] | [Phase N] | [Chain archetype] |
 ```

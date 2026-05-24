@@ -118,6 +118,15 @@ Reference of structural mitigations for LLM/AI system security. Prefer architect
 - Side-effect simulation mode for safe replay
 - Incident response runbooks referencing replay capability
 
+## MCP & Integration Hardening
+
+See [mcp-and-integrations.md](mcp-and-integrations.md) for full checklist. Key patterns:
+- Allowlist registry with pinned server versions
+- Data-only result envelopes for all tool/MCP output
+- Credential broker — secrets never in model context
+- User confirmation for high-impact MCP tools independent of LLM
+- Per-server audit logging with anomaly detection
+
 ## Secret & Credential Hardening
 
 ### Secret Isolation Outside Model Context
