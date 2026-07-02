@@ -4,16 +4,16 @@ Match the target system to a profile (or combination) to prioritize analysis eff
 
 ---
 
-## Profile A — Coding Agent (Cursor / IDE Agent)
+## Profile A — Coding Agent (IDE / CLI Agent)
 
-**Examples**: Cursor agent, Devin-style coding agents, CI coding bots.
+**Examples**: Cursor, Grok, Claude Code, Cline, Devin-style coding agents, CI coding bots.
 
 **High-risk surfaces**:
 - Shell/command execution tools
 - File read/write across workspace boundaries
 - Git operations (commit, push, branch manipulation)
 - MCP servers with filesystem or network access
-- Rules, skills, hooks, and `.cursor/` configuration as instruction injection vectors
+- Rules, skills, hooks, and workspace instruction files as injection vectors (`.cursor/`, `.grok/`, `.claude/`, `.cline/`, `AGENTS.md`, `CLAUDE.md`)
 - Subagent delegation and background task spawning
 
 **Priority phases**: 1, 2, 3, 7, 10, 11
@@ -21,7 +21,7 @@ Match the target system to a profile (or combination) to prioritize analysis eff
 **Key questions**:
 - Can user content in open files poison the agent via `@` references or auto-included context?
 - Are destructive git/shell operations gated by confirmation or policy?
-- Can a malicious dependency or `.cursor/rules` file override system behavior?
+- Can a malicious workspace config file (rules, skills, `AGENTS.md`) override system behavior?
 - Do subagents inherit parent privileges without re-validation?
 
 **Typical chains**: Injection-to-shell, rules-file poison, MCP credential exfil, subagent privilege escalation.

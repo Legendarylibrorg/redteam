@@ -11,3 +11,4 @@ mcp-and-integrations.md
 recon-checklist.md
 regression-canaries.md
 trust-boundary-diagrams.md
+provider-adaptation.md

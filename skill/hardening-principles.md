@@ -158,7 +158,7 @@ See [mcp-and-integrations.md](mcp-and-integrations.md) for full checklist. Key p
 ## Workspace Config Hardening (Coding Agents)
 
 ### Rules, Skills, and Hooks Integrity
-- Treat `.cursor/rules`, skills, hooks, and `AGENTS.md` as **trusted config** — review before opening untrusted repos
+- Treat workspace rules, skills, hooks, and instruction files (`.cursor/rules`, `.grok/`, `.claude/rules`, `.cline/`, `AGENTS.md`, `CLAUDE.md`) as **trusted config** — review before opening untrusted repos
 - Pin skill versions; avoid auto-sync from unverified sources in production workflows
 - Separate user-editable rules from immutable security policy rules
 - Alert when workspace config files change mid-session

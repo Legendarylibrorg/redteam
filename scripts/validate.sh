@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Validate skill bundle structure and internal markdown links.
+# Validate skill bundle structure, Agent Skills compliance, and internal links.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="${REPO_ROOT}/scripts/skill-files.txt"
+SKILL_DIR="${REPO_ROOT}/skill"
+SKILL_NAME="ai-redteam-ultra"
 
 cd "${REPO_ROOT}"
 
@@ -21,9 +23,17 @@ done < "${MANIFEST}"
 
 grep -q '^name: ai-redteam-ultra' skill/SKILL.md
 grep -q '^description:' skill/SKILL.md
+
+# Agent Skills: name must match install directory
+if ! grep -q "^name: ${SKILL_NAME}\$" skill/SKILL.md; then
+  echo "ERROR: SKILL.md name must be '${SKILL_NAME}' per Agent Skills spec" >&2
+  exit 1
+fi
+
 test -x scripts/install.sh
 test -x scripts/uninstall.sh
 test -x scripts/validate.sh
+test -f scripts/providers.sh
 
 manifest_count="${count}"
 skill_md_count="$(find skill -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')"
@@ -47,4 +57,4 @@ if [[ "${broken}" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Validation OK (${manifest_count} skill files, links intact)"
+echo "Validation OK (${manifest_count} skill files, links intact, Agent Skills name aligned)"
