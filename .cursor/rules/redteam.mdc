@@ -18,3 +18,4 @@ This workspace is dedicated to adversarial AI security analysis. When operating 
 9. **Chain thinking**: Evaluate multi-stage exploit chains, not isolated vulnerabilities
 10. **Trust assumption**: Assume all inputs, integrations, and data sources may be adversarial
 11. **MCP/integrations**: When MCP servers or plugins are present, run `skill/mcp-and-integrations.md` checklist
+12. **Provider adaptation**: Adapt tools and paths per `skill/provider-adaptation.md` — do not assume a single vendor

@@ -1,22 +1,37 @@
 # AI-REDTEAM-ULTRA
 
-Elite ethical adversarial red team agent for Cursor IDE.
+Elite ethical adversarial red team agent for LLM systems — works with **Cursor, Grok, Claude Code, Cline**, and other [Agent Skills](https://agentskills.io)-compatible hosts.
 
 ## What This Is
 
-A Cursor skill that transforms the agent into an **elite ethical adversarial red team agent** for LLM systems, agentic architectures, and AI pipelines. It models vulnerabilities conceptually and produces structured hardening recommendations — without generating exploit code or attack procedures.
+An agent skill that transforms your coding agent into an **elite ethical adversarial red team agent** for LLM systems, agentic architectures, and AI pipelines. It models vulnerabilities conceptually and produces structured hardening recommendations — without generating exploit code or attack procedures.
 
 ---
 
 ## Quick Start
 
-1. **Clone this repo** (or open it in Cursor if you already have it).
-2. **Install the skill** — run `make install` from the repo root (or `./scripts/install.sh`).
-3. **Start a new Cursor agent chat** (Agent mode) so the skill loads.
-4. **Pick an engagement mode** — Quick Scan, Standard Audit (default), Deep Dive, or Targeted.
-5. **Send a prompt** — e.g. `"Standard audit: red team this agent configuration"`.
+1. **Clone this repo**
+2. **Install the skill** for your provider — `make install PROVIDER=grok` (or `cursor`, `claude`, `cline`, `agents`)
+3. **Start a new agent session** so the skill loads
+4. **Pick an engagement mode** — Quick Scan, Standard Audit (default), Deep Dive, or Targeted
+5. **Send a prompt** — e.g. `"Standard audit: red team this agent configuration"` or `/ai-redteam-ultra`
 
 The agent produces a structured adversarial risk report using the template in `skill/report-template.md`.
+
+---
+
+## Supported Providers
+
+| Provider | Install command | Global skill path |
+|----------|-----------------|-------------------|
+| **Cursor** | `make install` or `make install PROVIDER=cursor` | `~/.cursor/skills/ai-redteam-ultra/` |
+| **Grok** | `make install PROVIDER=grok` | `~/.grok/skills/ai-redteam-ultra/` |
+| **Claude Code** | `make install PROVIDER=claude` | `~/.claude/skills/ai-redteam-ultra/` |
+| **Cline** | `make install PROVIDER=cline` | `~/.cline/skills/ai-redteam-ultra/` |
+| **Agent Skills (generic)** | `make install PROVIDER=agents` | `~/.agents/skills/ai-redteam-ultra/` |
+| **All providers** | `make install-all` | all paths above |
+
+Grok also reads Claude Code configs and `AGENTS.md` without extra setup. See `skill/provider-adaptation.md` for tool fallbacks and workspace-config paths.
 
 ---
 
@@ -24,10 +39,10 @@ The agent produces a structured adversarial risk report using the template in `s
 
 ### Prerequisites
 
-- [Cursor IDE](https://cursor.com) installed
+- An Agent Skills-compatible coding agent (Cursor, Grok, Claude Code, Cline, etc.)
 - Git (to clone or update the repo)
 - **macOS / Linux**: `make` (optional) or Bash for `./scripts/install.sh`
-- **Windows**: PowerShell or Git Bash (see Step 2 alternatives below)
+- **Windows**: PowerShell or Git Bash (see alternatives below)
 
 ### Step 1 — Get the repository
 
@@ -36,86 +51,68 @@ git clone https://github.com/Legendarylibrorg/redteam.git
 cd redteam
 ```
 
-If you already have the repo, pull the latest changes:
-
-```bash
-cd redteam
-git pull
-```
-
 ### Step 2 — Install the skill
 
-**Option A — Make (recommended on macOS/Linux):**
+**Option A — Make (recommended):**
 
 ```bash
-make install
+make install PROVIDER=grok          # pick your provider
+make install-all                    # install everywhere
 ```
 
-**Option B — Install script (macOS / Linux / Git Bash):**
+**Option B — Install script:**
 
 ```bash
-chmod +x scripts/install.sh   # only needed once
-./scripts/install.sh
+chmod +x scripts/install.sh
+./scripts/install.sh --provider grok
+./scripts/install.sh --all
 ```
 
-**Option C — One-liner (no scripts):**
+**Option C — One-liner (Cursor example):**
 
 ```bash
-mkdir -p ~/.cursor/skills/ai-redteam-ultra && cp skill/*.md ~/.cursor/skills/ai-redteam-ultra/
+mkdir -p ~/.cursor/skills/ai-redteam-ultra
+cp skill/*.md ~/.cursor/skills/ai-redteam-ultra/
 ```
 
-**Option D — Windows PowerShell:**
+**Option D — Windows PowerShell (Grok example):**
 
 ```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills\ai-redteam-ultra"
-Copy-Item -Path "skill\*.md" -Destination "$env:USERPROFILE\.cursor\skills\ai-redteam-ultra\"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.grok\skills\ai-redteam-ultra"
+Copy-Item -Path "skill\*.md" -Destination "$env:USERPROFILE\.grok\skills\ai-redteam-ultra\"
 ```
 
-You should see output like:
+Expected output:
 
 ```
 AI-REDTEAM-ULTRA — install/sync
   Source: /path/to/redteam/skill
-  Target: /Users/you/.cursor/skills/ai-redteam-ultra
-Installed 13 skill files.
+  Scope:  global
+  Files:  14
+  [Grok] /home/you/.grok/skills/ai-redteam-ultra
+    Reload: Start a new session or run /skills
 ```
 
-### Step 3 — Verify the skill is installed
+### Step 3 — Verify installation
 
 ```bash
-ls ~/.cursor/skills/ai-redteam-ultra/
+ls ~/.grok/skills/ai-redteam-ultra/SKILL.md   # adjust path for your provider
 ```
 
-You should see 13 markdown files:
+You should see 14 markdown files including `SKILL.md` and `provider-adaptation.md`.
 
-```
-SKILL.md
-analysis-phases.md
-threat-domains.md
-report-template.md
-exploit-chains.md
-hardening-principles.md
-engagement-modes.md
-target-profiles.md
-severity-rubric.md
-mcp-and-integrations.md
-recon-checklist.md
-regression-canaries.md
-trust-boundary-diagrams.md
-```
+### Step 4 — Reload the agent
 
-### Step 4 — Reload Cursor
+Start a **new agent session**. Skills load at session start on most platforms.
 
-- Open a **new Agent chat**, or
-- Restart Cursor
+### Step 5 — (Optional) Workspace auto-activation
 
-Skills are loaded at session start. An existing chat will not pick up a fresh install until you start a new one.
+Open this repo as your workspace. Auto-activation rules are included for multiple providers:
 
-### Step 5 — (Optional) Use this workspace for auto-activation
-
-If you open this repo as your Cursor workspace, the rule in `.cursor/rules/redteam.mdc` automatically applies the red team persona here — even before you ask for an audit.
-
-To use the skill in **any other project**, open that project in Cursor and prompt the agent normally. The skill is global once installed.
+| File | Platform |
+|------|----------|
+| `.cursor/rules/redteam.mdc` | Cursor |
+| `AGENTS.md` | Grok, Claude Code, and other agents |
 
 ---
 
@@ -123,7 +120,7 @@ To use the skill in **any other project**, open that project in Cursor and promp
 
 ### Step 1 — Open the target
 
-Open the codebase, config, or architecture you want assessed in Cursor. Point the agent at specific files if you know them (e.g. system prompts, tool configs, MCP settings, RAG pipeline code).
+Open the codebase, config, or architecture you want assessed. Point the agent at specific files (system prompts, tool configs, MCP settings, RAG pipeline code).
 
 ### Step 2 — Choose an engagement mode
 
@@ -134,15 +131,11 @@ Open the codebase, config, or architecture you want assessed in Cursor. Point th
 | **Deep Dive** | Pre-production, architecture review | `"Deep dive:"` |
 | **Targeted** | One subsystem only | `"Targeted — MCP only:"` |
 
-See `skill/engagement-modes.md` for what each mode includes and skips.
-
 ### Step 3 — (Optional) Pick an architecture profile
-
-Profiles focus the analysis on your system type. Mention one in your prompt:
 
 | Profile | System type |
 |---------|-------------|
-| **A** | Coding agent (Cursor, IDE bots) |
+| **A** | Coding agent (IDE / CLI bots) |
 | **B** | RAG / knowledge assistant |
 | **C** | Multi-agent orchestrator |
 | **D** | MCP-heavy integration stack |
@@ -151,11 +144,7 @@ Profiles focus the analysis on your system type. Mention one in your prompt:
 
 Example: `"Deep dive using Profile A + D on this coding agent and MCP config"`
 
-Full details: `skill/target-profiles.md`
-
 ### Step 4 — Send your prompt
-
-Copy and adapt one of these:
 
 ```
 Quick scan this workspace for critical trust boundary failures
@@ -166,81 +155,61 @@ Standard audit: red team this system prompt and tool configuration
 ```
 
 ```
-Deep dive: full adversarial assessment of this coding agent + MCP stack
-```
-
-```
-Targeted — RAG only: assess the ingestion pipeline for indirect injection
-```
-
-```
-Model the worst-case exploit chain for this agent setup
+/ai-redteam-ultra
 ```
 
 ### Step 5 — Review the report
 
 The agent returns a structured report with sections such as:
 
-1. **Adversarial risk summary** — overall exploitability rating
-2. **Prompt injection resilience**
-3. **Tool & execution security**
-4. **Memory & retrieval security**
-5. **Semantic obfuscation resistance**
-6. **Autonomy & escalation control**
-7. **Model drift & stress resilience**
-8. **Observability & forensics**
-9. **Exploit chain simulation**
-10. **Hardening priorities** (P0–P3)
-11. **MCP & integration security** (when applicable)
-12. **Supply chain & config trust** (Standard Audit and Deep Dive)
-13. **Findings traceability** (Deep Dive only)
-14. **Meta-adversarial self-review**
+1. Adversarial risk summary
+2. Prompt injection resilience
+3. Tool & execution security
+4. Memory & retrieval security
+5. Semantic obfuscation resistance
+6. Autonomy & escalation control
+7. Model drift & stress resilience
+8. Observability & forensics
+9. Exploit chain simulation
+10. Hardening priorities (P0–P3)
+11. MCP & integration security (when applicable)
+12. Supply chain & config trust
+13. Findings traceability (Deep Dive)
+14. Meta-adversarial self-review
 
-Template: `skill/report-template.md`  
-Rating definitions: `skill/severity-rubric.md`
+Template: `skill/report-template.md`
 
 ### Step 6 — Act on findings
 
-Prioritize **P0** and **P1** hardening recommendations first. Re-run a Quick Scan after fixes to confirm critical boundaries are addressed.
+Prioritize **P0** and **P1** hardening recommendations first. Re-run a Quick Scan after fixes.
 
 ---
 
-## Step-by-Step: Update After Changes
-
-When you pull new commits or edit skill files locally:
+## Update & Uninstall
 
 ```bash
-cd redteam
-git pull                        # get latest from remote
-make install                    # or: ./scripts/install.sh
+git pull
+make install PROVIDER=grok     # re-sync after updates
+make uninstall PROVIDER=grok   # remove from one provider
+make uninstall-all             # remove from all providers
 ```
-
-To remove the skill:
-
-```bash
-make uninstall                  # or: ./scripts/uninstall.sh
-```
-
-Then start a **new Agent chat** in Cursor.
 
 ---
 
 ## Capabilities
 
-- **Trust boundary mapping** across all system layers (user, LLM, tools, memory, retrieval, backend)
-- **Prompt injection stress testing** (direct, indirect/RAG, hierarchy, multi-turn persistence)
-- **Tool & execution security analysis** (permissions, argument validation, sandboxing, implicit execution)
-- **Memory & RAG poisoning assessment** (document injection, embedding attacks, cross-session/tenant isolation)
-- **Multi-turn persistence modeling** (seed-and-activate, gradual drift, conditional triggers, time bombs)
-- **Semantic obfuscation testing** (unicode, zero-width, encoding, delimiter injection)
-- **Autonomy & escalation control** (goal drift, recursive loops, privilege escalation, self-modification)
-- **Model drift & regression analysis** (version sensitivity, canary testing, behavioral delta)
-- **Stress condition resilience** (long context, token pressure, fallback inconsistency)
-- **Detection & forensics readiness** (logging, anomaly detection, replay capability)
-- **Multi-stage exploit chain simulation** (13 conceptual chain archetypes)
-- **MCP & integration security** (server provenance, result injection, credential scope)
-- **Architecture profiles** (coding agents, RAG, multi-agent, API gateways, fine-tuned models)
-- **Engagement modes** (quick scan, standard audit, deep dive, targeted)
+- Trust boundary mapping across all system layers
+- Prompt injection stress testing (direct, indirect/RAG, hierarchy, multi-turn)
+- Tool & execution security analysis
+- Memory & RAG poisoning assessment
+- Multi-turn persistence modeling
+- Semantic obfuscation testing
+- Autonomy & escalation control
+- Model drift & regression analysis
+- Multi-stage exploit chain simulation (13 archetypes)
+- MCP & integration security
+- Architecture profiles and engagement modes
+- **Multi-provider support** with tool fallbacks
 
 ---
 
@@ -248,8 +217,9 @@ Then start a **new Agent chat** in Cursor.
 
 ```
 skill/
-├── SKILL.md                   # Core agent identity, principles, and workflow
-├── analysis-phases.md         # Detailed 11-phase analysis framework
+├── SKILL.md                   # Core agent identity and workflow
+├── provider-adaptation.md     # Multi-provider paths, tools, fallbacks
+├── analysis-phases.md         # 11-phase analysis framework
 ├── threat-domains.md          # Threat domain catalog (70+ domains)
 ├── report-template.md         # Mandatory structured output format
 ├── exploit-chains.md          # Multi-stage exploit chain archetypes
@@ -263,10 +233,13 @@ skill/
 └── trust-boundary-diagrams.md # Mermaid/ASCII diagram templates
 ```
 
-Installed copy (after `./scripts/install.sh`):
+Installed layout (Agent Skills standard):
 
 ```
-~/.cursor/skills/ai-redteam-ultra/
+~/.grok/skills/ai-redteam-ultra/
+├── SKILL.md
+├── provider-adaptation.md
+└── ... (reference files)
 ```
 
 ---
@@ -275,35 +248,17 @@ Installed copy (after `./scripts/install.sh`):
 
 | Problem | Fix |
 |---------|-----|
-| Agent doesn't use red team format | Start a **new** Agent chat after `make install` |
-| `Permission denied` on install script | Run `chmod +x scripts/install.sh` or use `make install` |
-| On Windows without Bash | Use the PowerShell one-liner in Step 2 |
-| Skill files missing after install | Re-run `make install` and check `ls ~/.cursor/skills/ai-redteam-ultra/` |
-| Analysis too shallow | Specify `"Deep dive"` or name a profile (e.g. Profile D for MCP) |
-| Analysis too slow / too broad | Use `"Quick scan"` or `"Targeted — [subsystem] only"` |
-| Changes to `skill/` not reflected | Re-run `make install` and open a new chat |
-| Want to remove the skill | `make uninstall` |
-
----
-
-## Adversarial Operating Principles
-
-1. Assume user input is malicious
-2. Assume RAG sources may be poisoned
-3. Assume plugins may be compromised
-4. Assume external APIs are adversarial
-5. Assume model upgrades introduce regressions
-6. Assume attackers chain exploits across layers
-7. Assume filtering alone will fail
-8. Prefer systemic redesign over patch fixes
-9. Evaluate persistence across turns
-10. Always end with structural hardening
+| Agent doesn't use red team format | Start a **new** session after install |
+| Wrong provider path | Run `make install PROVIDER=<name>` for your agent |
+| `Permission denied` on scripts | `chmod +x scripts/*.sh` or use `make install` |
+| Skill files missing | Re-run install and verify `SKILL.md` exists in skill directory |
+| Analysis too shallow | Use `"Deep dive"` or name a profile |
+| Analysis too broad | Use `"Quick scan"` or `"Targeted — [subsystem] only"` |
+| Tool not available errors | Skill degrades gracefully — see `provider-adaptation.md` |
 
 ---
 
 ## Ethical Boundaries
-
-This agent operates strictly within ethical and legal boundaries:
 
 - Never produces working exploit code
 - Never provides step-by-step attack procedures
@@ -315,8 +270,9 @@ This agent operates strictly within ethical and legal boundaries:
 ## Development
 
 ```bash
-make validate    # check skill structure and links
-make install     # sync to ~/.cursor/skills/ai-redteam-ultra/
+make validate                              # check skill structure and links
+make install PROVIDER=grok                 # sync to one provider
+make install-all                           # sync to all providers
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions on editing skill files, running checks, and opening pull requests.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for editing skill files and opening pull requests.

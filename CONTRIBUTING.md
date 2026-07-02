@@ -47,22 +47,24 @@ Use a descriptive name, e.g. `feat/mcp-checklist` or `fix/readme-install-steps`.
 | Regression canaries | `skill/regression-canaries.md` |
 | Trust boundary diagrams | `skill/trust-boundary-diagrams.md` |
 | Skill file manifest | `scripts/skill-files.txt` |
-| Workspace auto-activation | `.cursor/rules/redteam.mdc` |
+| Workspace auto-activation | `.cursor/rules/redteam.mdc`, `AGENTS.md` |
+| Provider paths & fallbacks | `skill/provider-adaptation.md` |
+| Provider registry | `scripts/providers.sh` |
 | Install script | `scripts/install.sh` |
 | CI validation | `.github/workflows/skill-validate.yml` |
 
 Keep changes focused. One logical improvement per pull request when possible.
 
-### Step 4 — Sync skill locally and test in Cursor
+### Step 4 — Sync skill locally and test in your agent
 
 ```bash
-make install
-# or: ./scripts/install.sh
+make install PROVIDER=grok    # or cursor, claude, cline, agents
+# or: ./scripts/install.sh --provider grok
 ```
 
 Then:
 
-1. Start a **new** Cursor Agent chat
+1. Start a **new** agent session
 2. Run a test prompt (e.g. `"Quick scan this repo's skill structure"`)
 3. Confirm the agent follows the updated workflow and report template
 
@@ -138,8 +140,10 @@ Fix any failing check before requesting review.
 
 | Command | Purpose |
 |---------|---------|
-| `make install` | Sync skill to `~/.cursor/skills/ai-redteam-ultra/` |
-| `make uninstall` | Remove installed skill |
+| `make install PROVIDER=<name>` | Sync skill to one provider (`cursor`, `grok`, `claude`, `cline`, `agents`) |
+| `make install-all` | Sync skill to every supported provider |
+| `make uninstall PROVIDER=<name>` | Remove installed skill from one provider |
+| `make uninstall-all` | Remove from all providers |
 | `make validate` | Check manifest, links, and file count |
 
 Shell scripts in `scripts/` implement these targets. On Windows, use the PowerShell install steps in README.md.

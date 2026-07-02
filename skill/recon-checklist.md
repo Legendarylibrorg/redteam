@@ -21,7 +21,7 @@ Run this checklist during **Step 1: Reconnaissance** before starting phase analy
 
 - [ ] System prompt location and mutability identified
 - [ ] Developer/developer-message layer identified
-- [ ] Workspace rules, skills, hooks, or AGENTS.md located
+- [ ] Workspace rules, skills, hooks, or instruction files located (AGENTS.md, CLAUDE.md, .cursor/, .grok/, .claude/, .cline/)
 - [ ] Tool schemas and permission configs located
 - [ ] Environment variables and secrets handling reviewed (not values — handling pattern)
 - [ ] Fallback model / routing config identified
